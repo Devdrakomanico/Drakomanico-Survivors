@@ -27,12 +27,18 @@ Quatro monstros presentes no início. Hordas aumentam a cada 25 segundos, com no
 
 22 testes de lógica passaram em DOM/Canvas simulados, inclusive perseguição, contorno de ruína, ondas, colisão e limite de população. O renderizador de sprites foi conferido em Chromium em uma página de laboratório. Partida integrada e toque em navegador real ainda pendentes. Os inimigos não causam dano e ainda não podem ser derrotados; o combate pertence à V0.4.
 
+## V0.4 | A Arte da Guerra
+
+Combate de sobrevivência: Lâmina da Ordem com 20 de dano, alcance base de 48 pixels, arco de 207 graus e recarga de 0,78 s. Seleção do alvo mais próximo, dano em área direcional, linha de visão, recuo, flash, partículas violetas, números de dano, barras de vida dos monstros e animação de derrota. Dano de contato por espécie (8/12/6/16), invulnerabilidade de 0,85 s, vida do jogador de 100 e tela de derrota com reinício. Cristais de XP (2/3/2/5), coleta por proximidade e atração, contador de eliminações e HUD atualizado. Limites de efeitos e cristais para manter o custo previsível; cristais são agregados ao alcançar o limite.
+
+24 verificações de lógica aprovadas com DOM/Canvas simulados: movimento, colisão, navegação, alvo, arco, recarga, obstáculos, dano, invulnerabilidade, derrota, coleta, recompensas únicas, pausa, reinício e limites. Ainda falta validar a partida integrada no navegador e toque. A barra de XP usa uma referência provisória de 20 pontos; níveis e melhorias chegam na V0.5. Valores de combate provisórios, sujeitos a balanceamento.
+
 ## Roadmap
 
 - [x] V0.1 — A Fundação do Reino
 - [x] V0.2 — O Despertar do Templário
 - [x] V0.3 — As Criaturas da Escuridão
-- [ ] V0.4 — A Arte da Guerra
+- [x] V0.4 — A Arte da Guerra
 - [ ] V0.5 — O Poder das Relíquias
 - [ ] V0.6 — As Ruínas Amaldiçoadas
 - [ ] V0.7 — A Ascensão do Herege
