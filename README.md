@@ -83,6 +83,12 @@ Brasão original em SVG, identidade violeta/dourado, menu principal com animaç�
 
 24 verificações de lógica em DOM/Canvas simulados passaram, incluindo menu inicial, ausência de simulação antes de iniciar, opções, pausa e retomada, escolha de relíquias, derrota, reinício, transformação, vitória, retorno ao menu e regressões de combate. Prévia do menu renderizada no Chromium sem erros usando a interface implementada sobre laboratório visual local. Ainda pendentes: partida integrada completa, testes reais de teclado/toque/tela cheia, desempenho e balanceamento. V0.8 concluída em implementação.
 
+## V0.9 | Os Ecos da Batalha
+
+Sistema original de áudio procedural com Web Audio API, sem dependências, downloads ou músicas de terceiros. Seis temas de 32 passos: menu (84 BPM), arena (116), Mordrak (136), corrupção (150), vitória (94) e derrota (66). Melodia, baixo, acordes e percussão sintetizados; troca automática conforme estado da partida. 19 efeitos sonoros para interface, espada, impacto, eliminações, dano, cristais, evolução, relíquias, aura, entrada, avisos e ataques de Mordrak, transformação, derrota do chefe, vitória e derrota. Volumes de música e efeitos independentes (38% e 65% inicialmente), mute geral e ativação após interação. Até 56 vozes simultâneas, limitação de efeitos repetidos, limpeza de nós sonoros, pausa musical em menus de pausa e seleção de relíquias, silêncio na aba oculta. Configurações mantidas na sessão; persistência na V0.10.
+
+29 verificações automatizadas em DOM/Canvas e Web Audio simulados passaram, cobrindo ativação, seis trilhas, 19 efeitos, volumes, mute, transições, pausa, limite de vozes e regressões. Laboratório isolado no Chromium confirmou AudioContext ativo após clique e renderização das seis partituras com OfflineAudioContext, sem erros e sem clipping nas amostras. Ainda pendentes: audição e balanceamento subjetivo da mixagem, partida integrada, testes em outros navegadores e dispositivos. V0.9 concluída em implementação.
+
 ## Roadmap
 
 - [x] V0.1 — A Fundação do Reino
@@ -93,7 +99,7 @@ Brasão original em SVG, identidade violeta/dourado, menu principal com animaç�
 - [x] V0.6 — As Ruínas Amaldiçoadas
 - [x] V0.7 — A Ascensão do Herege
 - [x] V0.8 — A Identidade Drakomaníaca
-- [ ] V0.9 — Os Ecos da Batalha
+- [x] V0.9 — Os Ecos da Batalha
 - [ ] V0.10 — O Legado da Ordem
 - [ ] V0.11 — O Ritual do Polimento
 - [ ] V1.0 — O Nascimento da Lenda
