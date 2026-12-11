@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#13101c">
-<title>Drakomanico Survivors | V0.7.1</title>
+<title>Drakomanico Survivors | V0.7.2</title>
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#2b2037,#100e16 65%);color:#e8dfed;font:14px system-ui,sans-serif;display:grid;place-items:center;padding:18px}main{width:min(100%,1050px)}header{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px}h1{font:700 clamp(20px,4vw,35px) Georgia,serif;letter-spacing:2px;margin:0;color:#efdfbd;text-shadow:0 3px #45294e}small,.muted{color:#b0a0bf}header small{letter-spacing:2px;color:#ba93e1}button{background:#31243e;border:1px solid #795b8b;color:#f2e7f8;border-radius:5px;padding:9px 13px;font:inherit;cursor:pointer}button:hover,button:focus-visible{background:#51385e;outline:2px solid #b18bda}button:disabled{opacity:.6}.frame{border:2px solid #735a83;box-shadow:0 0 0 4px #211b2d,0 16px 60px #08060a;position:relative;background:#171720}canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;image-rendering:pixelated;touch-action:none}.hud{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 0}.stat{display:grid;gap:4px;min-width:90px}.stat label{font-size:10px;letter-spacing:1.5px;color:#c7b2d5}.bar{width:140px;height:8px;background:#312536;border:1px solid #70576f}.bar i{display:block;height:100%;background:#b74c68}.xp i{background:#9368c9}.spacer{flex:1}.hint{line-height:1.65;font-size:12px;color:#b8a9c5}.touch{display:none;grid-template-columns:repeat(3,44px);gap:5px;justify-content:center;margin:12px auto}.touch button{padding:0;height:44px;touch-action:none}.touch button:first-child{grid-column:2}.touch button:nth-child(2){grid-column:1}.touch button:nth-child(3){grid-column:2}.touch button:nth-child(4){grid-column:3}@media(pointer:coarse){.touch{display:grid}}@media(max-width:560px){header{align-items:start;flex-direction:column}.bar{width:105px}.hud{gap:9px}}footer{margin-top:10px;font-size:11px;letter-spacing:1px;color:#93849f}
 
@@ -14,7 +14,7 @@
 </head>
 <body>
 <main>
-<header><div><small>O UNIVERSO DRAKOMANICO APRESENTA</small><h1>DRAKOMANICO SURVIVORS</h1></div><small>V0.7.1 · O SURGIMENTO DE MORDRAK</small></header>
+<header><div><small>O UNIVERSO DRAKOMANICO APRESENTA</small><h1>DRAKOMANICO SURVIVORS</h1></div><small>V0.7.2 · O MACHADO HEREGE</small></header>
 <div class="frame"><canvas id="game" width="480" height="270" aria-label="Arena de treino, use WASD ou setas para mover" tabindex="0"></canvas><div id="relicModal" class="relic-modal" role="dialog" aria-modal="true" aria-labelledby="relicTitle" hidden><section class="relic-panel"><div class="relic-eyebrow">O PODER DAS RELÍQUIAS</div><h2 id="relicTitle">Ascensão do Templário</h2><p id="relicSubtitle">Escolha uma bênção da Ordem.</p><div class="relic-grid" id="relicChoices"></div></section></div></div>
 <section class="hud" aria-label="Estado do jogador">
 <div class="stat"><label id="lifeLabel">VIDA · 100/100</label><div class="bar"><i id="lifeBar" style="width:100%"></i></div></div>
@@ -25,7 +25,7 @@
 <div id="relicOwned" class="relic-owned" aria-label="Relíquias adquiridas" hidden></div>
 <div class="touch" aria-label="Controles de movimento"><button data-key="arrowup" aria-label="Cima">▲</button><button data-key="arrowleft" aria-label="Esquerda">◀</button><button data-key="arrowdown" aria-label="Baixo">▼</button><button data-key="arrowright" aria-label="Direita">▶</button></div>
 <div class="hint"><strong>O pátio da Ordem:</strong> sobreviva às criaturas; Mordrak desperta aos 5 minutos. <br>WASD / setas: mover · Esc / P: pausar · R: reiniciar. Ataque automático com espada. Colete XP e escolha relíquias ao subir de nível (teclas 1, 2, 3 ou toque).</div>
-<footer>CHECKPOINT 07.1 · O SURGIMENTO DE MORDRAK · SEM DEPENDÊNCIAS EXTERNAS</footer>
+<footer>CHECKPOINT 07.2 · O MACHADO HEREGE · SEM DEPENDÊNCIAS EXTERNAS</footer>
 </main>
 <script>
 "use strict";
@@ -405,11 +405,11 @@ ambianceButton.addEventListener('click',toggleAtmosphere);
 const BOSS={time:300,hp:520,r:14,speed:32,damage:22,range:59,arc:Math.PI*2/3,windup:1,entry:2,recovery:1.05};
 let boss=null,bossSpawned=false,victory=false,bossFlow=null,bossNavIn=0;
 function makeBossAtlas(){
- const a=document.createElement('canvas');a.width=384;a.height=96;const g=a.getContext('2d');g.imageSmoothingEnabled=false;
- for(let f=0;f<4;f++){g.save();g.translate(f*96,0);g.scale(2,2);
+ const a=document.createElement('canvas');a.width=768;a.height=96;const g=a.getContext('2d');g.imageSmoothingEnabled=false;
+ for(let f=0;f<8;f++){g.save();g.translate(f*96,0);g.scale(2,2);
  const p=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h);};
  const I='#211923',S='#3c3442',M='#696073',L='#a89aa9',H='#d4c3cb',R='#752e45',E='#ff647c',G='#b08c64',C='#45223d';
- const bob=f===1?-1:0, stride=f===1?1:0;
+ const bob=f===1?-1:f===4?-2:f===5?2:f===6?1:0, stride=f===1?1:f===6?2:0;
  // Torn cloak, armored boots and plated legs.
  p(9,18,29,23,C);p(6,29,7,13,C);p(34,28,5,13,C);p(10,35,4,5,R);p(32,35,4,5,R);
  p(13,34,10,12,I);p(26,34,10,12,I);p(14,35,8,8,M);p(27,35,8,8,M);p(14,35,2,7,L);p(27,35,2,7,L);
@@ -425,7 +425,7 @@ function makeBossAtlas(){
  p(15,5,18,13,I);p(17,4,14,3,I);p(17,6,14,11,M);p(18,6,12,2,L);p(18,9,12,5,S);p(18,10,12,3,I);p(19,11,4,1,E);p(26,11,3,1,E);p(23,8,2,9,M);p(19,15,10,2,L);
  p(12,5,4,8,S);p(11,2,3,5,L);p(12,1,2,3,H);p(32,5,4,8,S);p(34,2,3,5,L);p(35,1,2,3,H);
  // Axe head and shaft; windup frame raises it, attack frame lowers it.
- const ax=f===2?33:f===3?35:38, ay=f===2?0:f===3?19:8;
+ const ax=[38,38,33,35,30,35,37,31][f],ay=[8,8,0,19,0,23,13,3][f];
  p(ax,ay+5,3,Math.min(32,46-ay-5),I);p(ax+1,ay+6,1,Math.min(30,45-ay-6),G);
  p(ax-7,ay+1,14,12,I);p(ax-6,ay+2,12,10,M);p(ax-6,ay+2,2,9,H);p(ax+4,ay+2,2,9,L);p(ax-3,ay+4,6,6,R);p(ax-1,ay+5,2,4,E);
  p(ax-1,ay+19,5,5,S);p(ax,ay+19,3,2,L);
@@ -433,51 +433,111 @@ function makeBossAtlas(){
  return a;
 }
 const bossAtlas=makeBossAtlas();
-function resetBoss(){boss=null;bossSpawned=false;victory=false;bossFlow=null;bossNavIn=0;}
+function resetBoss(){boss=null;bossSpawned=false;victory=false;bossFlow=null;bossNavIn=0;bossWaves.length=0;bossImpacts.length=0;}
 function spawnBoss(){
  if(bossSpawned)return false;
  const candidates=[];for(let y=56;y<WH-48;y+=16)for(let x=56;x<WW-48;x+=16){const d=Math.hypot(x-player.x,y-player.y);if(d>=105&&d<=220&&!blocked(x,y,BOSS.r))candidates.push({x,y,d,score:Math.abs(d-150)+(visibleAt(x,y,0)?0:100)});}
  if(!candidates.length)return false;candidates.sort((a,b)=>a.score-b.score);const p=candidates[0];
- boss={x:p.x,y:p.y,r:BOSS.r,hp:BOSS.hp,age:0,flash:0,state:'entry',timer:BOSS.entry,angle:0,impact:0};bossSpawned=true;bossFlow=null;bossNavIn=0;burst(p.x,p.y-12,'#b34d74',25);return true;
+ boss={x:p.x,y:p.y,r:BOSS.r,hp:BOSS.hp,age:0,flash:0,state:'entry',timer:BOSS.entry,angle:0,impact:0,attack:'slash',attackIndex:0,dashLeft:0,dashHit:false};bossSpawned=true;bossFlow=null;bossNavIn=0;burst(p.x,p.y-12,'#b34d74',25);return true;
 }
 function bossTargetable(){return boss&&boss.hp>0&&boss.state!=='entry';}
 function combatTargets(){return bossTargetable()?foes.concat(boss):foes;}
-function hurtBoss(amount,color){if(!bossTargetable()||victory||gameOver)return;boss.hp=Math.max(0,boss.hp-amount);boss.flash=.12;floatNumber(boss.x,boss.y-45,amount,color);burst(boss.x,boss.y-20,'#dc668e',8);if(boss.hp===0){boss.state='fallen';kills++;victory=true;player.moving=false;keys.clear();touchKeys.clear();pauseBtn.disabled=true;burst(boss.x,boss.y-18,'#e9a5d4',32);}}
-function bossCanHit(){if(!boss)return false;const dx=player.x-boss.x,dy=player.y-boss.y,d=Math.hypot(dx,dy),a=Math.atan2(dy,dx),delta=Math.atan2(Math.sin(a-boss.angle),Math.cos(a-boss.angle));return d<=BOSS.range+player.r&&Math.abs(delta)<=BOSS.arc/2&&clearLine(boss.x,boss.y,player.x,player.y,1);}
+function hurtBoss(amount,color){if(!bossTargetable()||victory||gameOver)return;boss.hp=Math.max(0,boss.hp-amount);boss.flash=.12;floatNumber(boss.x,boss.y-45,amount,color);burst(boss.x,boss.y-20,'#dc668e',8);if(boss.hp===0){boss.state='fallen';bossWaves.length=0;bossImpacts.length=0;kills++;victory=true;player.moving=false;keys.clear();touchKeys.clear();pauseBtn.disabled=true;burst(boss.x,boss.y-18,'#e9a5d4',32);}}
+// V0.7.2 — O Machado Herege. All attack geometry is fixed at telegraph start.
+const BOSS_ATTACKS={
+ slash:{name:'Corte brutal',range:59,trigger:52,windup:1,damage:22,recovery:1.05},
+ slam:{name:'Impacto profano',range:70,trigger:62,windup:1.2,damage:28,recovery:1.35},
+ dash:{name:'Investida do Herege',range:126,trigger:145,windup:.95,damage:24,recovery:1.2,speed:245},
+ wave:{name:'Ondas corrompidas',range:170,trigger:190,windup:1.1,damage:16,recovery:1.15,speed:135}
+};
+const bossWaves=[],bossImpacts=[];
+const BOSS_ORDER=['slash','slam','dash','wave'];
+const WAVE_ANGLES=[-.30,0,.30];
+function bossAttackSpec(){return BOSS_ATTACKS[boss.attack||'slash'];}
+function bossDashLength(angle){let length=0;for(let s=2;s<=BOSS_ATTACKS.dash.range;s+=2){if(blocked(boss.x+Math.cos(angle)*s,boss.y+Math.sin(angle)*s,boss.r))break;length=s;}return length;}
+function chooseBossAttack(d){if(!clearLine(boss.x,boss.y,player.x,player.y,1))return null;for(let i=0;i<BOSS_ORDER.length;i++){const k=BOSS_ORDER[(boss.attackIndex+i)%BOSS_ORDER.length],a=BOSS_ATTACKS[k];if(d>a.trigger)continue;if(k==='dash'&&bossDashLength(Math.atan2(player.y-boss.y,player.x-boss.x))<35)continue;boss.attackIndex=(BOSS_ORDER.indexOf(k)+1)%BOSS_ORDER.length;return k;}return null;}
+function beginBossAttack(k){
+ const a=BOSS_ATTACKS[k];boss.attack=k;boss.angle=Math.atan2(player.y-boss.y,player.x-boss.x);boss.state='windup';boss.timer=a.windup;boss.originX=boss.x;boss.originY=boss.y;boss.dashLeft=k==='dash'?bossDashLength(boss.angle):0;boss.dashHit=false;
+}
+function bossCanHit(kind=boss.attack||'slash'){
+ if(!boss)return false;const a=BOSS_ATTACKS[kind],dx=player.x-boss.x,dy=player.y-boss.y,d=Math.hypot(dx,dy),angle=Math.atan2(dy,dx),delta=Math.atan2(Math.sin(angle-boss.angle),Math.cos(angle-boss.angle));
+ return d<=a.range+player.r&&(kind==='slam'||Math.abs(delta)<=BOSS.arc/2)&&clearLine(boss.x,boss.y,player.x,player.y,1);
+}
+function bossRecover(){boss.state='recovery';boss.timer=bossAttackSpec().recovery;boss.impact=.25;}
+function resolveBossAttack(){
+ const k=boss.attack||'slash',a=bossAttackSpec();
+ if(k==='dash'){boss.state='dash';return;}
+ if(k==='wave'){for(const offset of WAVE_ANGLES){const angle=boss.angle+offset;limitPush(bossWaves,{x:boss.x,y:boss.y,angle,left:a.range,age:0},12);}burst(boss.x,boss.y-13,'#b36bdf',18);}
+ else{
+  if(bossCanHit(k))hurtPlayer(null,a.damage);
+  limitPush(bossImpacts,{x:boss.x,y:boss.y,angle:boss.angle,kind:k,life:.38},8);
+  if(k==='slam'){for(let i=0;i<8;i++){const angle=i*Math.PI/4;burst(boss.x+Math.cos(angle)*42,boss.y+Math.sin(angle)*42,'#ad8a87',4);}burst(boss.x,boss.y,'#d68c85',14);}
+  else burst(boss.x+Math.cos(boss.angle)*38,boss.y+Math.sin(boss.angle)*38,'#d26784',15);
+ }
+ bossRecover();
+}
+function updateBossDash(dt){
+ const a=BOSS_ATTACKS.dash;let budget=Math.min(boss.dashLeft,a.speed*dt);
+ while(budget>1e-6){const s=Math.min(3,budget),nx=boss.x+Math.cos(boss.angle)*s,ny=boss.y+Math.sin(boss.angle)*s;
+  if(blocked(nx,ny,boss.r)){boss.dashLeft=0;break;}
+  boss.x=nx;boss.y=ny;boss.dashLeft-=s;budget-=s;
+  if(!boss.dashHit&&dist(boss,player)<=boss.r+player.r&&clearLine(boss.x,boss.y,player.x,player.y,1)){boss.dashHit=true;hurtPlayer(null,a.damage);}
+ }
+ if(!reducedMotion&&Math.floor(boss.age*25)%3===0)burst(boss.x,boss.y,'#956079',2);
+ if(boss.dashLeft<=1e-5){boss.dashLeft=0;bossRecover();}
+}
+function updateBossWaves(dt){
+ for(let i=bossImpacts.length-1;i>=0;i--){bossImpacts[i].life-=dt;if(bossImpacts[i].life<=0)bossImpacts.splice(i,1);}
+ for(let i=bossWaves.length-1;i>=0;i--){
+  const w=bossWaves[i],a=BOSS_ATTACKS.wave;w.age+=dt;let budget=Math.min(w.left,a.speed*dt),dead=false;
+  while(budget>1e-6){const s=Math.min(3,budget),nx=w.x+Math.cos(w.angle)*s,ny=w.y+Math.sin(w.angle)*s;
+   if(blocked(nx,ny,5)){dead=true;break;}w.x=nx;w.y=ny;w.left-=s;budget-=s;
+   if(dist(w,player)<=5+player.r&&clearLine(w.x,w.y,player.x,player.y,1)){hurtPlayer(null,a.damage);burst(w.x,w.y,'#c18be6',7);dead=true;break;}
+  }
+  if(dead||w.left<=1e-5)bossWaves.splice(i,1);
+ }
+}
+function drawBossWarning(){
+ if(!boss||boss.state!=='windup')return;const k=boss.attack||'slash',a=bossAttackSpec(),p=clamp(1-boss.timer/a.windup,0,1);
+ ctx.save();ctx.translate(boss.originX??boss.x,boss.originY??boss.y);ctx.rotate(boss.angle);ctx.lineWidth=1;
+ const danger=k==='wave'?'#c78ee9':k==='slam'?'#efaf80':'#ed7898';ctx.strokeStyle=danger;ctx.fillStyle=k==='wave'?'rgba(164,83,212,.17)':k==='slam'?'rgba(216,131,80,.20)':'rgba(214,69,102,.22)';
+ if(k==='slash'){ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,a.range,-BOSS.arc/2,BOSS.arc/2);ctx.closePath();ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(0,0,a.range*p,-BOSS.arc/2,BOSS.arc/2);ctx.stroke();}
+ if(k==='slam'){ctx.beginPath();ctx.arc(0,0,a.range,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(0,0,a.range*p,0,Math.PI*2);ctx.stroke();for(let i=0;i<8;i++){const q=i*Math.PI/4;rect(Math.cos(q)*(a.range-5),Math.sin(q)*(a.range-5),2,2,danger);}}
+ if(k==='dash'){const n=boss.dashLeft,r=boss.r;ctx.fillRect(0,-r,n,2*r);ctx.strokeRect(0,-r,n,2*r);ctx.beginPath();ctx.arc(n,0,r,-Math.PI/2,Math.PI/2);ctx.fill();ctx.stroke();for(let x=12;x<n;x+=16){ctx.beginPath();ctx.moveTo(x-4,-5);ctx.lineTo(x+2,0);ctx.lineTo(x-4,5);ctx.stroke();}rect(0,-r,Math.round(n*p),2,danger);}
+ if(k==='wave'){for(const angle of WAVE_ANGLES){ctx.save();ctx.rotate(angle);ctx.fillRect(0,-5,a.range,10);ctx.strokeRect(0,-5,a.range,10);ctx.fillStyle=danger;ctx.fillRect(0,-1,a.range*p,2);ctx.restore();}}
+ ctx.restore();
+}
+function drawBossAttackEffects(){
+ for(const e of bossImpacts){const a=BOSS_ATTACKS[e.kind],p=1-e.life/.38;ctx.save();ctx.translate(e.x,e.y);ctx.rotate(e.angle);ctx.globalAlpha=e.life/.38;ctx.lineWidth=3;ctx.strokeStyle=e.kind==='slam'?'#ffc19d':'#f6b7c9';ctx.beginPath();ctx.arc(0,0,a.range*(.75+.25*p),e.kind==='slam'?0:-BOSS.arc/2,e.kind==='slam'?Math.PI*2:BOSS.arc/2);ctx.stroke();ctx.restore();}
+ for(const w of bossWaves){ctx.save();ctx.translate(Math.round(w.x),Math.round(w.y));ctx.rotate(w.angle);ctx.fillStyle='#623d87';ctx.fillRect(-7,-5,10,10);ctx.fillStyle='#ba78e2';ctx.fillRect(-3,-5,5,10);ctx.fillStyle='#f0c8ff';ctx.fillRect(1,-3,3,6);ctx.restore();}
+}
 function updateBoss(dt){
  if(dt<=0||gameOver||victory)return;
  if(!bossSpawned&&elapsed>=BOSS.time)spawnBoss();
- if(!boss)return;boss.age+=dt;boss.flash=Math.max(0,boss.flash-dt);boss.impact=Math.max(0,boss.impact-dt);
+ if(!boss)return;updateBossWaves(dt);if(gameOver)return;boss.age+=dt;boss.flash=Math.max(0,boss.flash-dt);boss.impact=Math.max(0,boss.impact-dt);
  if(boss.state==='entry'){boss.timer-=dt;if(boss.timer<=0){boss.state='chase';boss.timer=0;}return;}
- if(boss.state==='windup'){boss.timer-=dt;if(boss.timer<=0){if(bossCanHit())hurtPlayer(null,BOSS.damage);boss.state='recovery';boss.timer=BOSS.recovery;boss.impact=.25;burst(boss.x+Math.cos(boss.angle)*38,boss.y+Math.sin(boss.angle)*38,'#d26784',15);}return;}
+ if(boss.state==='windup'){boss.timer-=dt;if(boss.timer<=0)resolveBossAttack();return;}
+ if(boss.state==='dash'){updateBossDash(dt);return;}
  if(boss.state==='recovery'){boss.timer-=dt;if(boss.timer<=0){boss.state='chase';boss.timer=0;}return;}
- const d=dist(boss,player);if(d<=BOSS.range-7&&clearLine(boss.x,boss.y,player.x,player.y,1)){boss.angle=Math.atan2(player.y-boss.y,player.x-boss.x);boss.state='windup';boss.timer=BOSS.windup;return;}
+ const d=dist(boss,player),k=chooseBossAttack(d);if(k){beginBossAttack(k);return;}
  bossNavIn-=dt;if(bossNavIn<=0||!bossFlow){bossFlow=computeFlow(BOSS.r+1);bossNavIn=.3;}
  const t=targetFor(boss,bossFlow),dx=t.x-boss.x,dy=t.y-boss.y,m=Math.hypot(dx,dy);if(m<1)return;boss.angle=Math.atan2(dy,dx);
  const s=Math.min(BOSS.speed*dt,m),nx=boss.x+dx/m*s,ny=boss.y+dy/m*s;
  if(!blocked(nx,boss.y,boss.r)&&Math.hypot(nx-player.x,boss.y-player.y)>=boss.r+player.r)boss.x=nx;
  if(!blocked(boss.x,ny,boss.r)&&Math.hypot(boss.x-player.x,ny-player.y)>=boss.r+player.r)boss.y=ny;
 }
-function drawBossWarning(){
- if(!boss||!(boss.state==='windup'||boss.impact>0))return;
- ctx.save();ctx.translate(boss.x,boss.y);ctx.rotate(boss.angle);
- ctx.fillStyle=boss.state==='windup'?'rgba(214,69,102,0.22)':'rgba(255,160,176,0.36)';ctx.strokeStyle=boss.state==='windup'?'#de6689':'#ffe0dc';ctx.lineWidth=1;
- ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,BOSS.range,-BOSS.arc/2,BOSS.arc/2);ctx.closePath();ctx.fill();ctx.stroke();
- if(boss.state==='windup'){ctx.strokeStyle='#f5a1ae';ctx.beginPath();ctx.arc(0,0,BOSS.range*(1-boss.timer/BOSS.windup),-BOSS.arc/2,BOSS.arc/2);ctx.stroke();}
- ctx.restore();
-}
 function drawBoss(){
- if(!boss)return;const x=Math.round(boss.x),y=Math.round(boss.y),f=boss.state==='windup'?2:boss.state==='recovery'&&boss.impact>0?3:boss.state==='chase'?Math.floor(boss.age*5)%2:0;
+ if(!boss)return;const x=Math.round(boss.x),y=Math.round(boss.y),f=boss.state==='dash'?6:boss.state==='windup'?({slash:2,slam:4,dash:6,wave:7}[boss.attack]??2):boss.state==='recovery'&&boss.impact>0?(boss.attack==='slam'?5:3):boss.state==='chase'?Math.floor(boss.age*5)%2:0;
  ctx.save();ctx.globalAlpha=.65;ctx.fillStyle='#17111d';ctx.beginPath();ctx.ellipse(x,y+3,20,7,0,0,Math.PI*2);ctx.fill();ctx.globalAlpha=boss.state==='entry'?.45+.55*(1-Math.max(0,boss.timer)/BOSS.entry):1;
  if(boss.flash>0)ctx.filter='brightness(1.8)';if(boss.state==='fallen'){ctx.translate(x,y);ctx.rotate(1.2);ctx.drawImage(bossAtlas,0,0,96,96,-24,-42,48,48);}else{ctx.translate(x,y);if(Math.cos(boss.angle)<0)ctx.scale(-1,1);ctx.drawImage(bossAtlas,f*96,0,96,96,-24,-43,48,48);}ctx.restore();
 }
 function drawBossHud(){
  if(!boss)return;const w=220,x=(W-w)/2,y=H-22;
  rect(x-3,y-10,w+6,23,'#211524');rect(x,y,w,7,'#412b3d');rect(x,y,Math.round(w*boss.hp/BOSS.hp),7,'#b54a68');rect(x,y,w,1,'#e398b0');
- ctx.save();ctx.font='bold 8px monospace';ctx.textAlign='center';ctx.fillStyle='#f1d1df';ctx.fillText('MORDRAK · O HEREGE DO MACHADO',W/2,y-3);ctx.font='7px monospace';ctx.fillText(boss.hp+' / '+BOSS.hp,W/2,y+14);if(boss.state==='entry'){ctx.font='bold 13px monospace';ctx.fillStyle='#f2bbc9';ctx.fillText('O HEREGE DESPERTOU',W/2,52);}ctx.restore();
+ ctx.save();ctx.font='bold 8px monospace';ctx.textAlign='center';ctx.fillStyle='#f1d1df';ctx.fillText('MORDRAK · O HEREGE DO MACHADO',W/2,y-3);ctx.font='7px monospace';ctx.fillText(boss.hp+' / '+BOSS.hp,W/2,y+14);if(boss.state==='windup'){ctx.font='bold 9px monospace';ctx.fillStyle='#f5bfca';ctx.fillText(bossAttackSpec().name.toUpperCase(),W/2,y-15);}if(boss.state==='entry'){ctx.font='bold 13px monospace';ctx.fillStyle='#f2bbc9';ctx.fillText('O HEREGE DESPERTOU',W/2,52);}ctx.restore();
 }
 
-function render(){ctx.fillStyle="#1c2029";ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(-Math.floor(cam.x),-Math.floor(cam.y));ground();drawGardenGround();seal();wall(0,0,WW,24);wall(0,WH-24,WW,24);wall(0,24,24,WH-48);wall(WW-24,24,24,WH-48);for(const o of ruins)wall(o.x,o.y,o.w,o.h);gardenStructures();drawAtmosphereGround();drawAmbientWisps();drawBossWarning();for(const g of gems)drawGem(g);for(const e of fallen)drawFallen(e);const objects=torches.map(t=>({y:t.y+10,draw:()=>torch(t)})).concat(foes.map(e=>({y:e.y+2,draw:()=>drawEnemy(e)})),[{y:player.y+8,draw:hero}],boss?[{y:boss.y+2,draw:drawBoss}]:[]);objects.sort((a,b)=>a.y-b.y).forEach(o=>o.draw());drawRelicEffects();drawCombatEffects();ctx.restore();drawAtmosphereFrame();rect(7,7,109,16,"#1b1825");ctx.font="7px monospace";ctx.fillStyle="#d2b9e8";ctx.fillText("PATIO DA ORDEM",12,17);rect(W-61,7,54,36,"#1b1825");rect(W-58,10,48,30,"#343344");for(const o of ruins)rect(W-58+o.x/WW*48,10+o.y/WH*30,3,2,"#76657e");for(const e of foes)rect(W-58+e.x/WW*48,10+e.y/WH*30,1,1,'#bd687f');rect(W-58+player.x/WW*48,10+player.y/WH*30,2,2,"#e5b6ff");if(boss)rect(W-58+boss.x/WW*48,10+boss.y/WH*30,3,3,'#ff728c');drawBossHud();if(gameOver||paused||victory){ctx.fillStyle="rgba(13,10,20,.75)";ctx.fillRect(0,0,W,H);ctx.textAlign="center";ctx.fillStyle="#eee1f5";ctx.font="bold 20px monospace";ctx.fillText(victory?"O HEREGE CAIU":gameOver?"A ORDEM CAIU":"PAUSADO",W/2,H/2);ctx.font="9px monospace";ctx.fillText((gameOver||victory)?"Eliminações: "+kills+" | Nível: "+player.level+" | R para tentar novamente":"P ou ESC para continuar",W/2,H/2+18);ctx.textAlign="left";}}
+function render(){ctx.fillStyle="#1c2029";ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(-Math.floor(cam.x),-Math.floor(cam.y));ground();drawGardenGround();seal();wall(0,0,WW,24);wall(0,WH-24,WW,24);wall(0,24,24,WH-48);wall(WW-24,24,24,WH-48);for(const o of ruins)wall(o.x,o.y,o.w,o.h);gardenStructures();drawAtmosphereGround();drawAmbientWisps();drawBossWarning();for(const g of gems)drawGem(g);for(const e of fallen)drawFallen(e);const objects=torches.map(t=>({y:t.y+10,draw:()=>torch(t)})).concat(foes.map(e=>({y:e.y+2,draw:()=>drawEnemy(e)})),[{y:player.y+8,draw:hero}],boss?[{y:boss.y+2,draw:drawBoss}]:[]);objects.sort((a,b)=>a.y-b.y).forEach(o=>o.draw());drawBossAttackEffects();drawRelicEffects();drawCombatEffects();ctx.restore();drawAtmosphereFrame();rect(7,7,109,16,"#1b1825");ctx.font="7px monospace";ctx.fillStyle="#d2b9e8";ctx.fillText("PATIO DA ORDEM",12,17);rect(W-61,7,54,36,"#1b1825");rect(W-58,10,48,30,"#343344");for(const o of ruins)rect(W-58+o.x/WW*48,10+o.y/WH*30,3,2,"#76657e");for(const e of foes)rect(W-58+e.x/WW*48,10+e.y/WH*30,1,1,'#bd687f');rect(W-58+player.x/WW*48,10+player.y/WH*30,2,2,"#e5b6ff");if(boss)rect(W-58+boss.x/WW*48,10+boss.y/WH*30,3,3,'#ff728c');drawBossHud();if(gameOver||paused||victory){ctx.fillStyle="rgba(13,10,20,.75)";ctx.fillRect(0,0,W,H);ctx.textAlign="center";ctx.fillStyle="#eee1f5";ctx.font="bold 20px monospace";ctx.fillText(victory?"O HEREGE CAIU":gameOver?"A ORDEM CAIU":"PAUSADO",W/2,H/2);ctx.font="9px monospace";ctx.fillText((gameOver||victory)?"Eliminações: "+kills+" | Nível: "+player.level+" | R para tentar novamente":"P ou ESC para continuar",W/2,H/2+18);ctx.textAlign="left";}}
 function togglePause(){if(gameOver||choosing||victory)return;paused=!paused;keys.clear();touchKeys.clear();pauseBtn.textContent=paused?"Continuar":"Pausar";last=null;}
 function reset(){resetCombat();resetProgression();resetBoss();player.x=480;player.y=320;player.dir='down';player.walk=0;foes.length=0;spawnIn=3;wave=1;flow=null;navIn=0;seedEnemies();player.moving=false;elapsed=0;paused=false;last=null;keys.clear();touchKeys.clear();pauseBtn.textContent="Pausar";step(0);render();}
 function frame(t){const dt=last===null?0:Math.min((t-last)/1000,.05);last=t;step(dt);render();requestAnimationFrame(frame);}
