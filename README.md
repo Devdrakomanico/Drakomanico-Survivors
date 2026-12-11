@@ -33,13 +33,21 @@ Combate de sobrevivência: Lâmina da Ordem com 20 de dano, alcance base de 48 p
 
 24 verificações de lógica aprovadas com DOM/Canvas simulados: movimento, colisão, navegação, alvo, arco, recarga, obstáculos, dano, invulnerabilidade, derrota, coleta, recompensas únicas, pausa, reinício e limites. Ainda falta validar a partida integrada no navegador e toque. A barra de XP usa uma referência provisória de 20 pontos; níveis e melhorias chegam na V0.5. Valores de combate provisórios, sujeitos a balanceamento.
 
+## V0.5 | O Poder das Relíquias
+
+Progressão de níveis com 12 XP iniciais, curva crescente, preservação de XP excedente e escolha de até três relíquias distintas aleatórias. A simulação congela durante a escolha. Seleção por clique, toque ou teclas 1/2/3; proteção contra escolhas duplicadas e eventos de opções antigas. Dez ícones procedurais de 24 × 24 pixels, graus máximos, lista de relíquias adquiridas e HUD dinâmico. Tela cheia agora inclui o painel de seleção.
+
+Relíquias: dano (+5, máximo 5 graus), velocidade (+10), vida (+20 atual e máxima), alcance (+8), recarga (multiplicador 0,9), coleta (+14), armadura (+1), regeneração (+0,5 PV/s), aura de fogo (12 de dano, raio 60, intervalo 2,4 s; +6 dano e +5 raio por grau posterior), crítico (+10 pontos percentuais, dano dobrado). As demais relíquias têm máximo de 4 graus. Bênção de cura de 35 PV quando todas as relíquias atingem o máximo. Reinício restaura atributos originais.
+
+32 verificações de lógica aprovadas em DOM/Canvas simulados, incluindo todas as relíquias, recargas, XP excedente, congelamento, limites, reinício e regressões de combate. Laboratório visual independente renderizado no Chromium sem erros; a partida integrada, tela cheia e toque ainda precisam de validação real. Parâmetros provisórios até o balanceamento.
+
 ## Roadmap
 
 - [x] V0.1 — A Fundação do Reino
 - [x] V0.2 — O Despertar do Templário
 - [x] V0.3 — As Criaturas da Escuridão
 - [x] V0.4 — A Arte da Guerra
-- [ ] V0.5 — O Poder das Relíquias
+- [x] V0.5 — O Poder das Relíquias
 - [ ] V0.6 — As Ruínas Amaldiçoadas
 - [ ] V0.7 — A Ascensão do Herege
 - [ ] V0.8 — A Identidade Drakomaníaca
