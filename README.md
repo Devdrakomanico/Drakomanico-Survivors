@@ -89,6 +89,12 @@ Sistema original de áudio procedural com Web Audio API, sem dependências, down
 
 29 verificações automatizadas em DOM/Canvas e Web Audio simulados passaram, cobrindo ativação, seis trilhas, 19 efeitos, volumes, mute, transições, pausa, limite de vozes e regressões. Laboratório isolado no Chromium confirmou AudioContext ativo após clique e renderização das seis partituras com OfflineAudioContext, sem erros e sem clipping nas amostras. Ainda pendentes: audição e balanceamento subjetivo da mixagem, partida integrada, testes em outros navegadores e dispositivos. V0.9 concluída em implementação.
 
+## V0.10 | O Legado da Ordem
+
+Perfil local versionado em localStorage, com configurações de música, efeitos, mute, atmosfera e movimento reduzido; estatísticas acumuladas, recordes, dez conquistas, cinco títulos honoríficos e histórico limitado às últimas 20 partidas concluídas. Vitórias e derrotas registradas uma única vez; partidas abandonadas não contam. A conquista de vitória sem dano mede o dano efetivamente recebido, não a vida restante. Painel de legado acessível no menu e mensagens de novas conquistas nos resultados. Dados inválidos são normalizados; JSON corrompido ou versão desconhecida recuperam perfil padrão; falha de armazenamento não impede o jogo, mas restringe o progresso à sessão. Não há sincronização entre dispositivos ou garantia de consistência entre abas simultâneas; não salva partidas em andamento.
+
+28 verificações automatizadas em DOM/Canvas e armazenamento simulados passaram, incluindo conquistas, recordes, vitória/derrota, duplicação, histórico, persistência, recuperação e regressões. Testes integrados de navegador, dispositivos, balanceamento e persistência real seguem para V0.11. V0.10 concluída em implementação.
+
 ## Roadmap
 
 - [x] V0.1 — A Fundação do Reino
@@ -100,7 +106,7 @@ Sistema original de áudio procedural com Web Audio API, sem dependências, down
 - [x] V0.7 — A Ascensão do Herege
 - [x] V0.8 — A Identidade Drakomaníaca
 - [x] V0.9 — Os Ecos da Batalha
-- [ ] V0.10 — O Legado da Ordem
+- [x] V0.10 — O Legado da Ordem
 - [ ] V0.11 — O Ritual do Polimento
 - [ ] V1.0 — O Nascimento da Lenda
 
