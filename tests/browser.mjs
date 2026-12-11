@@ -16,7 +16,7 @@ try{
  assert.match(await page.title(),/V1\.0/);
  await page.screenshot({path:'test-results/menu.png'});
  await page.locator('#openSettings').click();
- await page.locator('#musicVolume').fill('25');
+ await page.locator('#musicVolume').evaluate(e=>{e.value='25';e.dispatchEvent(new Event('input',{bubbles:true}));});
  assert.equal(await page.locator('#musicValue').textContent(),'25%');
  await page.locator('#settingsBack').click();
  await page.locator('#startGame').click();
@@ -62,7 +62,7 @@ try{
  mobile.on('pageerror',e=>errors.push(e.message));
  await mobile.goto(url);await mobile.locator('#startGame').tap();
  const before=await mobile.evaluate(()=>player.x);
- const pad=mobile.locator('main > .touch [data-key="arrowright"]');await pad.waitFor({state:'visible'});
+ const pad=mobile.locator('main > .touch [data-key="arrowright"]');await pad.waitFor({state:'visible'});await pad.scrollIntoViewIfNeeded();
  // Real pointer capture requires a trusted pointer. Use CDP touch input.
  const cdp=await mobile.context().newCDPSession(mobile);const box=await pad.boundingBox();
  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:box.x+box.width/2,y:box.y+box.height/2}]});
