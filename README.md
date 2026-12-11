@@ -13,10 +13,16 @@ Protótipo de exploração do Pátio da Ordem. Abra `index.html` em um navegador
 - Arena de 960 × 640 pixels, câmera de 480 × 270 pixels, colisões, minimapa e cronômetro.
 - Pixel art procedural provisória; sem inimigos, combate ou progressão funcional nesta etapa.
 
+## V0.2 | O Despertar do Templário
+
+Arte pixelada original gerada por Canvas, sem dependências ou download de imagens. Atlas de 192 × 128 pixels: quatro orientações (frente, costas, direita e esquerda espelhada), dois quadros de repouso e quatro de caminhada por orientação, cada quadro em 32 × 32. Capa violeta, armadura de aço, detalhes dourados, espada, sombra e aura discreta. Movimento em oito direções com quatro orientações visuais. Colisão preservada.
+
+Validação: 17 verificações de lógica em DOM/Canvas simulados passaram, incluindo regressões da V0.1 e seleção de quadros. Renderizador do atlas testado também em Chromium local; partida integrada no navegador e toque ainda pendentes. Combate e inimigos ficam para os próximos blocos.
+
 ## Roadmap
 
 - [x] V0.1 — A Fundação do Reino
-- [ ] V0.2 — O Despertar do Templário
+- [x] V0.2 — O Despertar do Templário
 - [ ] V0.3 — As Criaturas da Escuridão
 - [ ] V0.4 — A Arte da Guerra
 - [ ] V0.5 — O Poder das Relíquias
