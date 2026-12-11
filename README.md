@@ -47,6 +47,12 @@ Revisão visual do cenário: piso de pedra com fiadas alternadas, rachaduras, te
 
 16 verificações de regressão aprovadas em DOM/Canvas simulados, incluindo reutilização do cache, colisões, movimento, navegação, combate, progressão, pausa da seleção, reinício e sprites preservados. Prévia do cenário renderizada em Chromium sem erros, em laboratório local com estado montado; não constitui validação da partida integrada ou de desempenho em dispositivos reais. V0.6 permanece em andamento; decoração e atmosfera nos próximos sub-blocos.
 
+## V0.6.2 | O Jardim dos Mortos
+
+62 pontos decorativos no mapa: 20 lápides planas em três variações, 10 árvores secas, 12 grupos de cogumelos violetas, 8 ossadas, 2 altares com velas animadas, 4 bandeiras rasgadas e 6 grupos minerais violetas. Arte procedural original, camada de chão em cache de 960 × 640 pixels; árvores e altares ancorados em obstáculos já existentes. Lápides transitáveis; cristais decorativos violetas distinguem-se do XP ciano. Paredes e estruturas são desenhadas antes das criaturas e do jogador para reduzir ocultação durante o combate. Geometria, navegação e regras de combate inalteradas.
+
+19 testes automatizados passaram com DOM/Canvas simulados, cobrindo distribuição, colisões, cache, movimentação, navegação, combate, seleção de relíquias e reinício. Laboratório local com sprites existentes e estado montado renderizado no Chromium sem erros; download direto da versão publicada não disponível no ambiente de captura, portanto a partida integrada em navegador real permanece pendente. V0.6 ainda em andamento, iluminação e atmosfera na V0.6.3.
+
 ## Roadmap
 
 - [x] V0.1 — A Fundação do Reino
