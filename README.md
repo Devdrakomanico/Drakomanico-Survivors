@@ -59,6 +59,12 @@ Finalização artística da arena: 18 campos de névoa rasteira, 36 pontos de pa
 
 21 verificações de lógica em DOM/Canvas simulados aprovadas: cache, distribuição, corte de câmera, alternância de atmosfera, colisões, navegação, combate, progressão, pausa, reinício e movimento reduzido. Laboratório visual local renderizado em Chromium sem erros usando os mesmos efeitos e os sprites existentes, em uma cena montada. A captura não é uma partida integrada; acesso direto ao arquivo remoto no ambiente local indisponível. Desempenho real, toque e partida completa ainda precisam de validação em navegador. V0.6 encerrada em termos de implementação; o próximo bloco é V0.7, primeiro chefe e vitória.
 
+## V0.7.1 | O Surgimento de Mordrak
+
+Primeiro chefe: Mordrak, o Herege do Machado. Atlas original de quatro quadros de 96 × 96 pixels, exibidos a 48 × 48 na arena. Aparição única aos 300 segundos, em posição livre próxima ao jogador, entrada de dois segundos invulnerável, barra de vida exclusiva e marcador no minimapa. 520 PV, velocidade 32, raio de colisão 14; campo de navegação próprio. Ataque frontal de machado: alcance 59 pixels, arco 120 graus, aviso de 1 segundo com direção fixa, dano 22 e recuperação de 1,05 segundo. Respeita armadura, invulnerabilidade e obstáculos. Espada e aura de fogo afetam o chefe; sem recuo por espada. Novas hordas suspensas após a aparição, monstros existentes permanecem. Vitória básica congela a partida e permite reinício.
+
+26 verificações de lógica em DOM/Canvas simulados aprovadas, incluindo spawn, entrada, perseguição, contorno de ruína, aviso, esquiva, dano, armadura, espada, fogo, vitória única, pausa e reinício. Laboratório visual com o sprite e aviso de ataque renderizado no Chromium sem erros, em estado montado; partida integrada de cinco minutos, balanceamento, toque e desempenho real ainda pendentes. Atributos provisórios. V0.7 continua em andamento: golpes adicionais, segunda fase e apresentação final da vitória nos próximos sub-blocos.
+
 ## Roadmap
 
 - [x] V0.1 — A Fundação do Reino
