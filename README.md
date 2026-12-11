@@ -95,6 +95,14 @@ Perfil local versionado em localStorage, com configurações de música, efeitos
 
 28 verificações automatizadas em DOM/Canvas e armazenamento simulados passaram, incluindo conquistas, recordes, vitória/derrota, duplicação, histórico, persistência, recuperação e regressões. Testes integrados de navegador, dispositivos, balanceamento e persistência real seguem para V0.11. V0.10 concluída em implementação.
 
+## V0.11 | O Ritual do Polimento — Release Candidate 1
+
+Correções de integração: controles de toque e pausa dentro da área de tela cheia; ajuste de proporção do Canvas em tela cheia e preservação do tamanho dos ícones de relíquias; foco inicial, foco de relíquias e contenção de Tab nos diálogos; bloqueio dos controles visíveis fora da partida; redução de flashes no modo de movimento reduzido; suspensão da simulação em aba oculta inclusive durante cinemáticas; prevenção de spawn de inimigos no limiar de aparecimento do chefe. Otimizações: máscaras estáticas de navegação em cache, atualização da HUD somente quando os valores mudam, e interrupção de redesenhos contínuos nos menus e estados congelados.
+
+23 verificações de regressão direcionadas passaram em JavaScript com DOM/Canvas/armazenamento simulados. Além disso, três jornadas completas automatizadas com sementes 123, 456 e 789 usaram a função step em incrementos de 0,05 s, comandos de movimento e escolhas reais de relíquias, sem alterar diretamente relógio, vida ou atributos durante as jornadas. Resultados: vitória em 05:11 (80 PV, 297 eliminações, nível 14), 05:14 (64 PV, 297 eliminações, nível 13) e 05:15 (105 PV, 297 eliminações, nível 14). Todas atingiram a segunda fase de Mordrak. O agente priorizou aura e dano e utilizou informações internas sobre ameaças, portanto isso comprova viabilidade funcional no simulador, não dificuldade humana. Sem ajustes numéricos de balanceamento nesta revisão: seriam prematuros sem testes humanos.
+
+Limitações: download direto do HTML para o Chromium local falhou por DNS. Não foram validados o layout real da RC1, tela cheia/toque físicos, FPS, áudio integrado nem persistência real em navegador; continuam como checklist de aceite pré-publicação. Release Candidate 1 não equivale a versão 1.0 certificada.
+
 ## Roadmap
 
 - [x] V0.1 — A Fundação do Reino
@@ -107,7 +115,7 @@ Perfil local versionado em localStorage, com configurações de música, efeitos
 - [x] V0.8 — A Identidade Drakomaníaca
 - [x] V0.9 — Os Ecos da Batalha
 - [x] V0.10 — O Legado da Ordem
-- [ ] V0.11 — O Ritual do Polimento
+- [x] V0.11 — O Ritual do Polimento
 - [ ] V1.0 — O Nascimento da Lenda
 
 ## Validação da V0.1
