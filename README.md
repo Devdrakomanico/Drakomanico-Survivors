@@ -77,6 +77,12 @@ Segunda fase obrigatória aos 260/520 PV, transição de 2,2 s com pausa da simu
 
 35 verificações automatizadas em DOM/Canvas simulados passaram, incluindo transição obrigatória, imunidade cinematográfica, cinco ataques, esquiva, limpeza de perigos, integração com espada e fogo, estatísticas e reinício. Valores provisórios; teste de partida integrada, controles reais e balanceamento seguem pendentes. V0.7 concluída em implementação.
 
+## V0.8 | A Identidade Drakomaníaca
+
+Brasão original em SVG, identidade violeta/dourado, menu principal com animação ambiente, início explícito da partida, HUD com molduras e barras refinadas, configurações de atmosfera/movimento reduzido/tela cheia, créditos, pausa com continuar/configurações/retorno ao menu, derrota com tempo/nível/eliminações, vitória com opção de retorno ao menu. Preferências de atmosfera e movimento reduzido mantidas durante reinício na mesma sessão; persistência entre visitas reservada à V0.10. Simulação bloqueada em menus e pausa. Controles por teclado e botões de toque preservados.
+
+24 verificações de lógica em DOM/Canvas simulados passaram, incluindo menu inicial, ausência de simulação antes de iniciar, opções, pausa e retomada, escolha de relíquias, derrota, reinício, transformação, vitória, retorno ao menu e regressões de combate. Prévia do menu renderizada no Chromium sem erros usando a interface implementada sobre laboratório visual local. Ainda pendentes: partida integrada completa, testes reais de teclado/toque/tela cheia, desempenho e balanceamento. V0.8 concluída em implementação.
+
 ## Roadmap
 
 - [x] V0.1 — A Fundação do Reino
@@ -86,7 +92,7 @@ Segunda fase obrigatória aos 260/520 PV, transição de 2,2 s com pausa da simu
 - [x] V0.5 — O Poder das Relíquias
 - [x] V0.6 — As Ruínas Amaldiçoadas
 - [x] V0.7 — A Ascensão do Herege
-- [ ] V0.8 — A Identidade Drakomaníaca
+- [x] V0.8 — A Identidade Drakomaníaca
 - [ ] V0.9 — Os Ecos da Batalha
 - [ ] V0.10 — O Legado da Ordem
 - [ ] V0.11 — O Ritual do Polimento
