@@ -71,6 +71,12 @@ Mordrak agora alterna quatro padrões conforme distância e linha de visão: cor
 
 32 verificações automatizadas em DOM/Canvas simulados passaram, incluindo os quatro padrões, esquivas, rotação, proteção por ruínas, dano, pausa, vitória, reset e regressões de combate. Quatro avisos renderizados em laboratório local no Chromium sem erros; a montagem representa estados visuais preparados, não partida integrada. Valores provisórios, sem validação de dificuldade ou desempenho em partida completa. Segunda fase e apresentação definitiva da vitória ficam para V0.7.3.
 
+## V0.7.3 | O Despertar da Corrupção
+
+Segunda fase obrigatória aos 260/520 PV, transição de 2,2 s com pausa da simulação e limpeza de perigos, atlas alternativo de oito quadros com runas violetas e aura. Velocidade de perseguição passa de 32 para 45. Quatro ataques fortalecidos: corte 26 PV (aviso 0,85 s), impacto 32 (1,05 s), investida 28 (0,8 s) e cinco ondas de 20 (0,95 s). Novo ataque Ruptura Arcana: círculo fixado na posição do jogador, raio 32, aviso 1,2 s, dano 26. Armadura, invulnerabilidade, colisões e esquivas preservadas. Derrota com animação de 1,65 s, vitória em painel HTML com tempo, eliminações, nível, XP total, graus de relíquias, vida restante e reinício. Cinemáticas não contam tempo de partida.
+
+35 verificações automatizadas em DOM/Canvas simulados passaram, incluindo transição obrigatória, imunidade cinematográfica, cinco ataques, esquiva, limpeza de perigos, integração com espada e fogo, estatísticas e reinício. Valores provisórios; teste de partida integrada, controles reais e balanceamento seguem pendentes. V0.7 concluída em implementação.
+
 ## Roadmap
 
 - [x] V0.1 — A Fundação do Reino
@@ -79,7 +85,7 @@ Mordrak agora alterna quatro padrões conforme distância e linha de visão: cor
 - [x] V0.4 — A Arte da Guerra
 - [x] V0.5 — O Poder das Relíquias
 - [x] V0.6 — As Ruínas Amaldiçoadas
-- [ ] V0.7 — A Ascensão do Herege
+- [x] V0.7 — A Ascensão do Herege
 - [ ] V0.8 — A Identidade Drakomaníaca
 - [ ] V0.9 — Os Ecos da Batalha
 - [ ] V0.10 — O Legado da Ordem
