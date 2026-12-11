@@ -19,11 +19,19 @@ Arte pixelada original gerada por Canvas, sem dependências ou download de image
 
 Validação: 17 verificações de lógica em DOM/Canvas simulados passaram, incluindo regressões da V0.1 e seleção de quadros. Renderizador do atlas testado também em Chromium local; partida integrada no navegador e toque ainda pendentes. Combate e inimigos ficam para os próximos blocos.
 
+## V0.3 | As Criaturas da Escuridão
+
+Quatro monstros originais em pixel art: slime abissal (18 PV, velocidade 30), esqueleto corrompido (28 PV, velocidade 47), morcego da noite (12 PV, velocidade 76) e goblin herege (48 PV, velocidade 39). Atlas procedural de 128 × 128 pixels, quatro células de animação por criatura. Valores em pontos de vida e pixels por segundo, provisórios.
+
+Quatro monstros presentes no início. Hordas aumentam a cada 25 segundos, com novas criaturas e frequência crescente de surgimento; limite de 48 inimigos ativos. Navegação por campo de distâncias recalculado a cada 250 ms, teste de linha livre, colisões com ruínas e separação suave. Minimap e HUD mostram monstros e horda. Pausa e reinício preservados.
+
+22 testes de lógica passaram em DOM/Canvas simulados, inclusive perseguição, contorno de ruína, ondas, colisão e limite de população. O renderizador de sprites foi conferido em Chromium em uma página de laboratório. Partida integrada e toque em navegador real ainda pendentes. Os inimigos não causam dano e ainda não podem ser derrotados; o combate pertence à V0.4.
+
 ## Roadmap
 
 - [x] V0.1 — A Fundação do Reino
 - [x] V0.2 — O Despertar do Templário
-- [ ] V0.3 — As Criaturas da Escuridão
+- [x] V0.3 — As Criaturas da Escuridão
 - [ ] V0.4 — A Arte da Guerra
 - [ ] V0.5 — O Poder das Relíquias
 - [ ] V0.6 — As Ruínas Amaldiçoadas
