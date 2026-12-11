@@ -2,6 +2,26 @@
 
 Mini roguelite de sobrevivência medieval dark fantasy em pixel art, para navegador. Projeto desenvolvido por Drakomanico com ChatGPT, sem dependências externas.
 
+## V1.0 | O Nascimento da Lenda
+
+**Sobreviva à escuridão. Honre a Ordem.**
+
+Drakomanico Survivors é um jogo gratuito de sobrevivência medieval dark fantasy, executado no navegador, sem bibliotecas de execução ou servidor próprio. O escopo da V1.0 está implementado: um templário, uma arena, quatro inimigos, Mordrak em duas fases com cinco padrões de ataque, dez relíquias, seis temas musicais, 19 efeitos sonoros, dez conquistas e cinco títulos.
+
+### Como jogar
+
+Abra `index.html` em um navegador moderno. No menu, selecione Iniciar jornada. Movimente-se com WASD ou setas; ataques de espada são automáticos. Recolha cristais, selecione relíquias com 1–3 ou clique/toque, e sobreviva até Mordrak aparecer aos cinco minutos. P/Esc pausa; R reinicia fora de cinemáticas e escolha de relíquias. O áudio é ativado após interação. O perfil usa localStorage; configurações e resultados ficam no navegador e podem ser perdidos ao limpar os dados do site. Não há sincronização em nuvem.
+
+### Publicação
+
+O endereço esperado após ativar GitHub Pages é https://devdrakomanico.github.io/Drakomanico-Survivors/. Configure Settings > Pages > Deploy from a branch > main > / (root) > Save. A disponibilidade pública não foi confirmada no momento da preparação. O teste de navegador em `tests/browser.mjs` pode ser executado após instalar Playwright 1.51.1 e Chromium: `npm install --no-save playwright@1.51.1`, `npx playwright install chromium`, `node tests/browser.mjs`. Dependências somente de teste; o jogo continua autônomo.
+
+### Aceite e versão
+
+18 verificações adicionais com DOM/Canvas/armazenamento simulados passaram. Resultados são gravados no momento do desfecho, sem depender da conclusão da animação; reinício durante cinemáticas foi bloqueado. A RC1 também obteve 23/23 verificações e três vitórias em simulações integrais. Teste Chromium reproduzível adicionado, mas seu resultado ainda não está confirmado. Validação humana, controles em dispositivos físicos, FPS e mixagem em partida seguem pendentes. Não confundir código identificado como V1.0 com publicação ou certificação concluída.
+
+Créditos: Drakomanico (idealização e direção criativa) e ChatGPT (desenvolvimento colaborativo). Arte e áudio procedurais originais do projeto.
+
 ## V0.1 | A Fundação do Reino
 
 Protótipo de exploração do Pátio da Ordem. Abra `index.html` em um navegador moderno ou publique pelo GitHub Pages (Settings > Pages > Deploy from a branch > main > / (root)).
@@ -116,7 +136,7 @@ Limitações: download direto do HTML para o Chromium local falhou por DNS. Não
 - [x] V0.9 — Os Ecos da Batalha
 - [x] V0.10 — O Legado da Ordem
 - [x] V0.11 — O Ritual do Polimento
-- [ ] V1.0 — O Nascimento da Lenda
+- [x] V1.0 — O Nascimento da Lenda (implementação; publicação e aceite pendentes)
 
 ## Validação da V0.1
 
