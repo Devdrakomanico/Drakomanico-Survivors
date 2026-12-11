@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#13101c">
-<title>Drakomanico Survivors | V0.6.1</title>
+<title>Drakomanico Survivors | V0.6.2</title>
 <style>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#2b2037,#100e16 65%);color:#e8dfed;font:14px system-ui,sans-serif;display:grid;place-items:center;padding:18px}main{width:min(100%,1050px)}header{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:14px}h1{font:700 clamp(20px,4vw,35px) Georgia,serif;letter-spacing:2px;margin:0;color:#efdfbd;text-shadow:0 3px #45294e}small,.muted{color:#b0a0bf}header small{letter-spacing:2px;color:#ba93e1}button{background:#31243e;border:1px solid #795b8b;color:#f2e7f8;border-radius:5px;padding:9px 13px;font:inherit;cursor:pointer}button:hover,button:focus-visible{background:#51385e;outline:2px solid #b18bda}button:disabled{opacity:.6}.frame{border:2px solid #735a83;box-shadow:0 0 0 4px #211b2d,0 16px 60px #08060a;position:relative;background:#171720}canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;image-rendering:pixelated;touch-action:none}.hud{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 0}.stat{display:grid;gap:4px;min-width:90px}.stat label{font-size:10px;letter-spacing:1.5px;color:#c7b2d5}.bar{width:140px;height:8px;background:#312536;border:1px solid #70576f}.bar i{display:block;height:100%;background:#b74c68}.xp i{background:#9368c9}.spacer{flex:1}.hint{line-height:1.65;font-size:12px;color:#b8a9c5}.touch{display:none;grid-template-columns:repeat(3,44px);gap:5px;justify-content:center;margin:12px auto}.touch button{padding:0;height:44px;touch-action:none}.touch button:first-child{grid-column:2}.touch button:nth-child(2){grid-column:1}.touch button:nth-child(3){grid-column:2}.touch button:nth-child(4){grid-column:3}@media(pointer:coarse){.touch{display:grid}}@media(max-width:560px){header{align-items:start;flex-direction:column}.bar{width:105px}.hud{gap:9px}}footer{margin-top:10px;font-size:11px;letter-spacing:1px;color:#93849f}
 
@@ -14,7 +14,7 @@
 </head>
 <body>
 <main>
-<header><div><small>O UNIVERSO DRAKOMANICO APRESENTA</small><h1>DRAKOMANICO SURVIVORS</h1></div><small>V0.6.1 · AS PEDRAS ESQUECIDAS</small></header>
+<header><div><small>O UNIVERSO DRAKOMANICO APRESENTA</small><h1>DRAKOMANICO SURVIVORS</h1></div><small>V0.6.2 · O JARDIM DOS MORTOS</small></header>
 <div class="frame"><canvas id="game" width="480" height="270" aria-label="Arena de treino, use WASD ou setas para mover" tabindex="0"></canvas><div id="relicModal" class="relic-modal" role="dialog" aria-modal="true" aria-labelledby="relicTitle" hidden><section class="relic-panel"><div class="relic-eyebrow">O PODER DAS RELÍQUIAS</div><h2 id="relicTitle">Ascensão do Templário</h2><p id="relicSubtitle">Escolha uma bênção da Ordem.</p><div class="relic-grid" id="relicChoices"></div></section></div></div>
 <section class="hud" aria-label="Estado do jogador">
 <div class="stat"><label id="lifeLabel">VIDA · 100/100</label><div class="bar"><i id="lifeBar" style="width:100%"></i></div></div>
@@ -25,7 +25,7 @@
 <div id="relicOwned" class="relic-owned" aria-label="Relíquias adquiridas" hidden></div>
 <div class="touch" aria-label="Controles de movimento"><button data-key="arrowup" aria-label="Cima">▲</button><button data-key="arrowleft" aria-label="Esquerda">◀</button><button data-key="arrowdown" aria-label="Baixo">▼</button><button data-key="arrowright" aria-label="Direita">▶</button></div>
 <div class="hint"><strong>O pátio da Ordem:</strong> sobreviva às criaturas e recolha os cristais. <br>WASD / setas: mover · Esc / P: pausar · R: reiniciar. Ataque automático com espada. Colete XP e escolha relíquias ao subir de nível (teclas 1, 2, 3 ou toque).</div>
-<footer>CHECKPOINT 06.1 · AS PEDRAS ESQUECIDAS · SEM DEPENDÊNCIAS EXTERNAS</footer>
+<footer>CHECKPOINT 06.2 · O JARDIM DOS MORTOS · SEM DEPENDÊNCIAS EXTERNAS</footer>
 </main>
 <script>
 "use strict";
@@ -118,6 +118,65 @@ function wall(x,y,w,h){
  if(!masonryCache.has(key))masonryCache.set(key,makeMasonry(w,h,variant,border));
  ctx.drawImage(masonryCache.get(key),x,y);
 }
+// V0.6.2 — O Jardim dos Mortos. Decoration only; no new collision geometry.
+const GARDEN={
+ graves:[[250,258,0],[270,264,1],[250,282,2],[690,258,1],[710,264,0],[710,282,2],[250,384,1],[270,390,0],[250,408,2],[690,384,0],[710,390,1],[710,408,2],[370,150,0],[390,150,1],[570,150,2],[590,150,0],[370,480,1],[390,486,2],[570,486,0],[590,480,1]],
+ trees:[[324,242,0],[636,242,1],[324,438,1],[636,438,0],[174,350,0],[786,350,1],[80,24,1],[880,24,0],[80,616,0],[880,616,1]],
+ mushrooms:[[288,251],[355,235],[600,241],[672,256],[288,408],[355,445],[600,444],[672,405],[190,365],[765,365],[425,163],[535,485]],
+ bones:[[278,284],[681,287],[276,392],[685,407],[386,171],[570,465],[110,230],[850,413]],
+ altars:[[480,124],[480,540]],
+ banners:[[307,222,0],[619,222,1],[307,418,1],[619,418,0]],
+ crystals:[[356,252],[604,252],[356,448],[604,448],[410,149],[550,495]]
+};
+function makeGardenArt(){
+ const a=document.createElement('canvas');a.width=WW;a.height=WH;const g=a.getContext('2d');g.imageSmoothingEnabled=false;
+ const p=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h);};
+ const at=(x,y,fn)=>{g.save();g.translate(x,y);fn();g.restore();};
+ for(const [x,y,v] of GARDEN.graves)at(x,y,()=>{
+  // Flat grave slabs: no misleading upright blockers in walkable space.
+  p(-8,-5,18,12,'#1d2028');p(-8,-6,16,11,'#34343d');p(-7,-5,14,9,'#4a4851');p(-7,-5,14,1,'#655e67');p(-6,3,12,1,'#32313b');
+  if(v===0){p(-1,-3,2,6,'#766b75');p(-3,-1,6,1,'#766b75');}
+  if(v===1){p(-4,-2,8,1,'#67606b');p(-3,0,6,1,'#37343f');p(-2,2,4,1,'#37343f');}
+  if(v===2){p(-2,-5,1,4,'#292b34');p(-2,-2,4,1,'#292b34');p(1,-1,1,4,'#292b34');}
+  p(-7,2,3,2,'#455347');p(5,-4,2,3,'#39483e');
+ });
+ for(const [x,y] of GARDEN.mushrooms)at(x,y,()=>{
+  for(const [dx,dy,s] of [[0,0,1],[-5,3,0],[5,2,0]]){p(dx-1,dy-2,2,4,'#535064');p(dx-2-s,dy-4,4+2*s,2,'#514062');p(dx-1-s,dy-5,2+2*s,2,'#8761a1');p(dx-1,dy-4,1,1,'#b08bc8');}
+ });
+ for(const [x,y] of GARDEN.bones)at(x,y,()=>{
+  p(-5,1,13,4,'#1e222b');p(-5,-2,6,5,'#77716c');p(-4,-3,4,1,'#999082');p(-4,0,1,1,'#29262e');p(-1,0,1,1,'#29262e');p(-3,3,3,1,'#77716c');p(3,-1,2,2,'#898075');p(4,1,4,1,'#6c6763');p(7,0,2,3,'#898075');
+ });
+ for(const [x,y] of GARDEN.crystals)at(x,y,()=>{
+  // Dark violet mineral clusters, distinct from bright cyan collectible XP.
+  p(-6,2,12,3,'#1b2029');p(-3,-6,3,9,'#514064');p(-2,-7,1,2,'#9672b0');p(1,-4,3,7,'#604b7a');p(2,-5,1,3,'#a17bbd');p(-5,-1,2,4,'#3c344f');p(4,1,2,2,'#76608c');
+ });
+ return a;
+}
+const gardenGround=makeGardenArt();
+function drawGardenGround(){ctx.drawImage(gardenGround,0,0);}
+function gardenTree(x,y,flip){
+ // Root lies within the existing obstacle; character and enemy layer stays in front.
+ ctx.save();ctx.translate(x,y);if(flip)ctx.scale(-1,1);
+ const p=(x,y,w,h,c)=>rect(x,y,w,h,c);
+ p(-13,-4,27,6,'#20212a');p(-9,-7,18,5,'#2e2932');p(-6,-21,12,20,'#25232c');p(-5,-22,8,20,'#4d4147');p(-3,-31,7,20,'#4d4147');p(-2,-36,4,9,'#594a50');p(-5,-20,2,14,'#72605e');p(1,-28,2,16,'#695656');p(-8,-8,5,6,'#51434a');p(4,-7,7,4,'#483c44');
+ p(-14,-31,13,4,'#37303a');p(-14,-38,4,11,'#4d4147');p(-19,-40,9,3,'#4d4147');p(-19,-44,2,7,'#594a50');p(-12,-32,10,1,'#786361');p(-8,-38,2,7,'#51434a');
+ p(3,-26,13,4,'#3a3039');p(12,-35,4,12,'#51434a');p(15,-38,7,3,'#4d4147');p(20,-42,2,7,'#695656');p(4,-26,9,1,'#695656');p(10,-32,2,7,'#4d4147');
+ p(-1,-41,2,8,'#51434a');p(3,-39,5,2,'#4d4147');p(7,-43,2,6,'#594a50');p(-2,-15,2,7,'#302a33');ctx.restore();
+}
+function gardenAltar(x,y){
+ rect(x-14,y-13,28,14,'#282632');rect(x-13,y-12,26,4,'#716577');rect(x-11,y-8,22,8,'#4c4355');rect(x-10,y-7,2,6,'#756779');rect(x+8,y-7,2,6,'#383344');rect(x-5,y-9,10,6,'#30283e');rect(x-1,y-8,2,4,'#a77cc6');rect(x-3,y-7,6,2,'#76569a');
+ for(const dx of [-9,9]){const f=Math.floor(elapsed*7+x+dx)%2;rect(x+dx-1,y-16,2,5,'#b6a18d');rect(x+dx,y-19-f,1,3+f,'#e7bf8b');}
+}
+function gardenBanner(x,y,v){
+ const shade=v?'#4d2d4c':'#422e59',light=v?'#7b4964':'#735491';
+ rect(x-1,y,14,3,'#423943');rect(x,y+2,12,1,'#9a805e');rect(x+1,y+3,10,12,shade);rect(x+2,y+3,1,12,light);rect(x+4,y+15,3,4,shade);rect(x+8,y+15,3,2,shade);rect(x+5,y+5,2,7,'#a48c63');rect(x+3,y+7,6,2,'#a48c63');
+}
+function gardenStructures(){
+ for(const [x,y,v] of GARDEN.trees)gardenTree(x,y,v);
+ for(const [x,y] of GARDEN.altars)gardenAltar(x,y);
+ for(const [x,y,v] of GARDEN.banners)gardenBanner(x,y,v);
+}
+
 function torch(t){const f=Math.floor(elapsed*10+t.x)%3;ctx.save();ctx.globalAlpha=.14;rect(t.x-13,t.y-14,26,26,"#8455bd");ctx.globalAlpha=.2;rect(t.x-7,t.y-8,14,14,"#b47ee6");ctx.restore();rect(t.x-3,t.y,6,10,"#292436");rect(t.x-4,t.y,8,3,"#67516e");rect(t.x-3,t.y-5-f,6,7+f,"#9260d0");rect(t.x-1,t.y-5,3,5,"#f1ceff");}
 function seal(){ctx.save();ctx.globalAlpha=.7;ctx.strokeStyle="#68547e";ctx.lineWidth=2;ctx.beginPath();ctx.arc(480,320,43,0,Math.PI*2);ctx.stroke();ctx.strokeRect(455,295,50,50);ctx.restore();rect(478,281,4,8,"#a38ab7");rect(478,351,4,8,"#a38ab7");rect(441,318,8,4,"#a38ab7");rect(511,318,8,4,"#a38ab7");}
 // Original pixel art. Atlas: 4 orientations x (2 idle + 4 walk), 32 px per cell.
@@ -290,7 +349,7 @@ function updateRelicCombat(dt){
 }
 function drawRelicEffects(){for(const s of rings){const p=1-s.life/.45,r=s.radius*(.5+.5*p);ctx.save();ctx.globalAlpha=s.life/.45;ctx.strokeStyle='#e57a86';ctx.lineWidth=4;ctx.beginPath();ctx.arc(s.x,s.y,r,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='#ffd19b';ctx.lineWidth=2;ctx.beginPath();ctx.arc(s.x,s.y,r+2,0,Math.PI*2);ctx.stroke();for(let i=0;i<18;i++){const a=i*Math.PI*2/18+p;rect(s.x+Math.cos(a)*r,s.y+Math.sin(a)*r-4,2,5,'#ffd19b');}ctx.restore();}}
 
-function render(){ctx.fillStyle="#1c2029";ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(-Math.floor(cam.x),-Math.floor(cam.y));ground();seal();wall(0,0,WW,24);wall(0,WH-24,WW,24);wall(0,24,24,WH-48);wall(WW-24,24,24,WH-48);for(const g of gems)drawGem(g);for(const e of fallen)drawFallen(e);const objects=ruins.map(o=>({y:o.y+o.h,draw:()=>wall(o.x,o.y,o.w,o.h)})).concat(torches.map(t=>({y:t.y+10,draw:()=>torch(t)})),foes.map(e=>({y:e.y+2,draw:()=>drawEnemy(e)})),[{y:player.y+8,draw:hero}]);objects.sort((a,b)=>a.y-b.y).forEach(o=>o.draw());drawRelicEffects();drawCombatEffects();ctx.restore();rect(7,7,109,16,"#1b1825");ctx.font="7px monospace";ctx.fillStyle="#d2b9e8";ctx.fillText("PATIO DA ORDEM",12,17);rect(W-61,7,54,36,"#1b1825");rect(W-58,10,48,30,"#343344");for(const o of ruins)rect(W-58+o.x/WW*48,10+o.y/WH*30,3,2,"#76657e");for(const e of foes)rect(W-58+e.x/WW*48,10+e.y/WH*30,1,1,'#bd687f');rect(W-58+player.x/WW*48,10+player.y/WH*30,2,2,"#e5b6ff");if(gameOver||paused){ctx.fillStyle="rgba(13,10,20,.75)";ctx.fillRect(0,0,W,H);ctx.textAlign="center";ctx.fillStyle="#eee1f5";ctx.font="bold 20px monospace";ctx.fillText(gameOver?"A ORDEM CAIU":"PAUSADO",W/2,H/2);ctx.font="9px monospace";ctx.fillText(gameOver?"Eliminações: "+kills+" | Nível: "+player.level+" | R para tentar novamente":"P ou ESC para continuar",W/2,H/2+18);ctx.textAlign="left";}}
+function render(){ctx.fillStyle="#1c2029";ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(-Math.floor(cam.x),-Math.floor(cam.y));ground();drawGardenGround();seal();wall(0,0,WW,24);wall(0,WH-24,WW,24);wall(0,24,24,WH-48);wall(WW-24,24,24,WH-48);for(const o of ruins)wall(o.x,o.y,o.w,o.h);gardenStructures();for(const g of gems)drawGem(g);for(const e of fallen)drawFallen(e);const objects=torches.map(t=>({y:t.y+10,draw:()=>torch(t)})).concat(foes.map(e=>({y:e.y+2,draw:()=>drawEnemy(e)})),[{y:player.y+8,draw:hero}]);objects.sort((a,b)=>a.y-b.y).forEach(o=>o.draw());drawRelicEffects();drawCombatEffects();ctx.restore();rect(7,7,109,16,"#1b1825");ctx.font="7px monospace";ctx.fillStyle="#d2b9e8";ctx.fillText("PATIO DA ORDEM",12,17);rect(W-61,7,54,36,"#1b1825");rect(W-58,10,48,30,"#343344");for(const o of ruins)rect(W-58+o.x/WW*48,10+o.y/WH*30,3,2,"#76657e");for(const e of foes)rect(W-58+e.x/WW*48,10+e.y/WH*30,1,1,'#bd687f');rect(W-58+player.x/WW*48,10+player.y/WH*30,2,2,"#e5b6ff");if(gameOver||paused){ctx.fillStyle="rgba(13,10,20,.75)";ctx.fillRect(0,0,W,H);ctx.textAlign="center";ctx.fillStyle="#eee1f5";ctx.font="bold 20px monospace";ctx.fillText(gameOver?"A ORDEM CAIU":"PAUSADO",W/2,H/2);ctx.font="9px monospace";ctx.fillText(gameOver?"Eliminações: "+kills+" | Nível: "+player.level+" | R para tentar novamente":"P ou ESC para continuar",W/2,H/2+18);ctx.textAlign="left";}}
 function togglePause(){if(gameOver||choosing)return;paused=!paused;keys.clear();touchKeys.clear();pauseBtn.textContent=paused?"Continuar":"Pausar";last=null;}
 function reset(){resetCombat();resetProgression();player.x=480;player.y=320;player.dir='down';player.walk=0;foes.length=0;spawnIn=3;wave=1;flow=null;navIn=0;seedEnemies();player.moving=false;elapsed=0;paused=false;last=null;keys.clear();touchKeys.clear();pauseBtn.textContent="Pausar";step(0);render();}
 function frame(t){const dt=last===null?0:Math.min((t-last)/1000,.05);last=t;step(dt);render();requestAnimationFrame(frame);}
