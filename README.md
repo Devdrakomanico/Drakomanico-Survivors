@@ -41,6 +41,12 @@ Relíquias: dano (+5, máximo 5 graus), velocidade (+10), vida (+20 atual e máx
 
 32 verificações de lógica aprovadas em DOM/Canvas simulados, incluindo todas as relíquias, recargas, XP excedente, congelamento, limites, reinício e regressões de combate. Laboratório visual independente renderizado no Chromium sem erros; a partida integrada, tela cheia e toque ainda precisam de validação real. Parâmetros provisórios até o balanceamento.
 
+## V0.6.1 | As Pedras Esquecidas
+
+Revisão visual do cenário: piso de pedra com fiadas alternadas, rachaduras, terra, musgo, fragmentos de pedra e bordas parcialmente destruídas. Pátio ritual central e caminhos conectados; ruínas com alvenaria, coroamento irregular, pilastras e sombras. A geometria dos oito obstáculos e os limites da arena permanecem idênticos à V0.5. Piso pré-renderizado em Canvas de 960 × 640 e cache das paredes reutilizado a cada quadro, sem novos recursos externos.
+
+16 verificações de regressão aprovadas em DOM/Canvas simulados, incluindo reutilização do cache, colisões, movimento, navegação, combate, progressão, pausa da seleção, reinício e sprites preservados. Prévia do cenário renderizada em Chromium sem erros, em laboratório local com estado montado; não constitui validação da partida integrada ou de desempenho em dispositivos reais. V0.6 permanece em andamento; decoração e atmosfera nos próximos sub-blocos.
+
 ## Roadmap
 
 - [x] V0.1 — A Fundação do Reino
