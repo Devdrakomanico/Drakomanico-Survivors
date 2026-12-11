@@ -53,6 +53,12 @@ Revisão visual do cenário: piso de pedra com fiadas alternadas, rachaduras, te
 
 19 testes automatizados passaram com DOM/Canvas simulados, cobrindo distribuição, colisões, cache, movimentação, navegação, combate, seleção de relíquias e reinício. Laboratório local com sprites existentes e estado montado renderizado no Chromium sem erros; download direto da versão publicada não disponível no ambiente de captura, portanto a partida integrada em navegador real permanece pendente. V0.6 ainda em andamento, iluminação e atmosfera na V0.6.3.
 
+## V0.6.3 | A Névoa Profana
+
+Finalização artística da arena: 18 campos de névoa rasteira, 36 pontos de partículas espectrais, luz violeta nas tochas, brilho pulsante nos cristais e cogumelos, runas pulsantes e vinheta suave. Texturas pré-renderizadas em cache e descarte de efeitos fora da câmera. Efeitos de chão desenhados antes dos personagens; botão Atmosfera ON/OFF, com preferência preservada durante reinícios. Novas animações ambientais respeitam a preferência de movimento reduzido do navegador. Pausa e seleção de relíquias congelam o tempo ambiental.
+
+21 verificações de lógica em DOM/Canvas simulados aprovadas: cache, distribuição, corte de câmera, alternância de atmosfera, colisões, navegação, combate, progressão, pausa, reinício e movimento reduzido. Laboratório visual local renderizado em Chromium sem erros usando os mesmos efeitos e os sprites existentes, em uma cena montada. A captura não é uma partida integrada; acesso direto ao arquivo remoto no ambiente local indisponível. Desempenho real, toque e partida completa ainda precisam de validação em navegador. V0.6 encerrada em termos de implementação; o próximo bloco é V0.7, primeiro chefe e vitória.
+
 ## Roadmap
 
 - [x] V0.1 — A Fundação do Reino
@@ -60,7 +66,7 @@ Revisão visual do cenário: piso de pedra com fiadas alternadas, rachaduras, te
 - [x] V0.3 — As Criaturas da Escuridão
 - [x] V0.4 — A Arte da Guerra
 - [x] V0.5 — O Poder das Relíquias
-- [ ] V0.6 — As Ruínas Amaldiçoadas
+- [x] V0.6 — As Ruínas Amaldiçoadas
 - [ ] V0.7 — A Ascensão do Herege
 - [ ] V0.8 — A Identidade Drakomaníaca
 - [ ] V0.9 — Os Ecos da Batalha
