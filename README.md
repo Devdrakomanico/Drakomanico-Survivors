@@ -65,6 +65,12 @@ Primeiro chefe: Mordrak, o Herege do Machado. Atlas original de quatro quadros d
 
 26 verificações de lógica em DOM/Canvas simulados aprovadas, incluindo spawn, entrada, perseguição, contorno de ruína, aviso, esquiva, dano, armadura, espada, fogo, vitória única, pausa e reinício. Laboratório visual com o sprite e aviso de ataque renderizado no Chromium sem erros, em estado montado; partida integrada de cinco minutos, balanceamento, toque e desempenho real ainda pendentes. Atributos provisórios. V0.7 continua em andamento: golpes adicionais, segunda fase e apresentação final da vitória nos próximos sub-blocos.
 
+## V0.7.2 | O Machado Herege
+
+Mordrak agora alterna quatro padrões conforme distância e linha de visão: corte brutal (22 PV, alcance 59, aviso 1 s, arco 120°); impacto profano (28 PV, raio 70, aviso 1,2 s); investida (24 PV, até 126 pixels, aviso 0,95 s, velocidade 245); ondas corrompidas (16 PV por acerto, três projéteis em leque, alcance 170, aviso 1,1 s, velocidade 135). Direção travada no início do aviso, janelas de recuperação, efeitos de impacto e fragmentos de pedra, atlas de oito quadros de 96 × 96, nome do ataque na HUD. Investida limitada pela geometria e um acerto por execução; ondas param em obstáculos e expiram. Armadura e invulnerabilidade preservadas. Perigos ativos são removidos na vitória e no reinício.
+
+32 verificações automatizadas em DOM/Canvas simulados passaram, incluindo os quatro padrões, esquivas, rotação, proteção por ruínas, dano, pausa, vitória, reset e regressões de combate. Quatro avisos renderizados em laboratório local no Chromium sem erros; a montagem representa estados visuais preparados, não partida integrada. Valores provisórios, sem validação de dificuldade ou desempenho em partida completa. Segunda fase e apresentação definitiva da vitória ficam para V0.7.3.
+
 ## Roadmap
 
 - [x] V0.1 — A Fundação do Reino
