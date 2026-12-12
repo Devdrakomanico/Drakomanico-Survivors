@@ -2,6 +2,12 @@
 
 Mini roguelite de sobrevivência medieval dark fantasy em pixel art, para navegador. Projeto desenvolvido por Drakomanico com ChatGPT, sem dependências externas.
 
+## V1.0.3 | A Alma da Arena
+
+Bandeiras animadas por linhas de pixels, vegetação decorativa em até 90 posições candidatas filtradas para evitar obstáculos e centro ritual, 48 folhas/cinzas/partículas ao vento (22 em qualidade média), brilho dos cogumelos, movimento específico por criatura (compressão do slime, passos do esqueleto e goblin, voo do morcego), cortes alternados de espada, detalhes visuais adicionais para Chamas da Ordem e Lua Crescente. Dez relíquias e Bênção da Ordem possuem combinações de cor e estilo de partículas na aquisição; armadura, fogo e regeneração recebem pequenos adornos ativos. Decoração não altera colisões, dano, recarga, IA ou sorteio de relíquias; baixa qualidade reduz os efeitos e movimento reduzido congela o vento e desativa deformações.
+
+23 verificações em DOM/Canvas/armazenamento simulados aprovadas. Teste de navegador desta versão ainda precisa de confirmação; a V1.0.2 possui execução separada. Não foram medidos FPS nem impacto térmico em aparelhos reais.
+
 ## V1.0.2 | O Brilho da Ordem
 
 Pós-processamento estilizado por composição Canvas 2D (não shaders WebGL): seis texturas de brilho em cache, iluminação adicional do herói e de Mordrak, pulsos cromáticos, faíscas direcionais, cinzas por tipo de inimigo, partículas de coleta/evolução/cura, aura de corrupção e impacto de ataques pesados. Leve tremor visual de até dois pixels, sem mover colisões ou HUD. Avisos de ataque desenhados depois das luzes, números de dano após partículas. Qualidade Baixa/Média/Alta persistida no perfil local, compatível com salvamentos antigos: 36/120/220 partículas adicionais, 0/12/24 pulsos luminosos, 6/12/18 campos de névoa e 12/24/36 pontos ambientais. Movimento reduzido desativa tremor e deslocamento das novas partículas e reduz sua quantidade. A opção atmosfera continua independente dos efeitos de combate. RNG visual separado do RNG existente; sem alterações em dano, recarga, IA ou progressão.
