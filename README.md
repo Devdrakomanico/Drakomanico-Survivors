@@ -2,6 +2,12 @@
 
 Mini roguelite de sobrevivência medieval dark fantasy em pixel art, para navegador. Projeto desenvolvido por Drakomanico com ChatGPT, sem dependências externas.
 
+## V1.0.1 | A Lâmina da Ordem
+
+Polimento visual e sonoro do combate, sem alterar atributos de dano, alcance, recarga, IA ou progressão: arco de espada progressivo com núcleo luminoso, rastro violeta e versão dourada para críticos; geometria do golpe registrada no instante do ataque; faíscas direcionais de impacto com limite de 32; indicação de críticos e múltiplos inimigos atingidos no mesmo golpe; postura do templário parado orientada para o alvo; efeito sonoro original exclusivo de crítico (20 efeitos no total). Movimento reduzido também elimina os flashes de brilho dos monstros e reduz a expansão das faíscas. Todos os efeitos são temporários e reiniciados com a partida.
+
+21 verificações em DOM/Canvas/armazenamento simulados passaram, incluindo dano normal e crítico, acertos múltiplos, alcance, arco, expiração, reinício, Mordrak, transição de fase, vitória, relíquias e pausa. Sem alterações intencionais de balanceamento. A validação visual integrada e a audição em navegador real seguem pendentes.
+
 ## V1.0 | O Nascimento da Lenda
 
 **Sobreviva à escuridão. Honre a Ordem.**
