@@ -2,6 +2,12 @@
 
 Mini roguelite de sobrevivência medieval dark fantasy em pixel art, para navegador. Projeto desenvolvido por Drakomanico com ChatGPT, sem dependências externas.
 
+## V1.0.4 | A Fúria do Templário
+
+Encerramento do ciclo planejado de polimento. Micro pausa estritamente visual de 35 ms ou 65 ms em acertos fortes, sem congelar movimento, tempo ou recarga de combate. Rastros espectrais temporários, limitados a oito em qualidade alta e quatro por emissão em média, desativados em baixa ou movimento reduzido. Sequências de eliminações de monstros com janela de 2,5 s, contagem cosmética e anúncios aos três, cinco e múltiplos de dez abates, sem bônus de dano ou XP. Quatro animações de derrota específicas (compressão do slime, fragmentos do esqueleto, queda do morcego e tombamento do goblin). Três pulsos de ruptura na derrota de Mordrak, saudação do templário com espada erguida e novo som de sequência (21 efeitos sonoros). Mantidos os valores de combate, regras, salvamentos e escopo original.
+
+23 verificações direcionadas aprovadas em DOM/Canvas/armazenamento simulados, incluindo independência do hitstop visual da simulação, sequências, expiração, quatro mortes, qualidade baixa, movimento reduzido, pausa, reinício, vitória e persistência. A V1.0.3 passou no teste integrado em Chromium (run 48967729603). A execução da V1.0.4 precisa de confirmação separada. Não foram medidos FPS ou testados aparelhos físicos. Polimento planejado encerrado; novas mecânicas não fazem parte desta etapa.
+
 ## V1.0.3 | A Alma da Arena
 
 Bandeiras animadas por linhas de pixels, vegetação decorativa em até 90 posições candidatas filtradas para evitar obstáculos e centro ritual, 48 folhas/cinzas/partículas ao vento (22 em qualidade média), brilho dos cogumelos, movimento específico por criatura (compressão do slime, passos do esqueleto e goblin, voo do morcego), cortes alternados de espada, detalhes visuais adicionais para Chamas da Ordem e Lua Crescente. Dez relíquias e Bênção da Ordem possuem combinações de cor e estilo de partículas na aquisição; armadura, fogo e regeneração recebem pequenos adornos ativos. Decoração não altera colisões, dano, recarga, IA ou sorteio de relíquias; baixa qualidade reduz os efeitos e movimento reduzido congela o vento e desativa deformações.
