@@ -2,6 +2,12 @@
 
 Mini roguelite de sobrevivência medieval dark fantasy em pixel art, para navegador. Projeto desenvolvido por Drakomanico com ChatGPT, sem dependências externas.
 
+## V1.0.2 | O Brilho da Ordem
+
+Pós-processamento estilizado por composição Canvas 2D (não shaders WebGL): seis texturas de brilho em cache, iluminação adicional do herói e de Mordrak, pulsos cromáticos, faíscas direcionais, cinzas por tipo de inimigo, partículas de coleta/evolução/cura, aura de corrupção e impacto de ataques pesados. Leve tremor visual de até dois pixels, sem mover colisões ou HUD. Avisos de ataque desenhados depois das luzes, números de dano após partículas. Qualidade Baixa/Média/Alta persistida no perfil local, compatível com salvamentos antigos: 36/120/220 partículas adicionais, 0/12/24 pulsos luminosos, 6/12/18 campos de névoa e 12/24/36 pontos ambientais. Movimento reduzido desativa tremor e deslocamento das novas partículas e reduz sua quantidade. A opção atmosfera continua independente dos efeitos de combate. RNG visual separado do RNG existente; sem alterações em dano, recarga, IA ou progressão.
+
+24 verificações em DOM/Canvas/armazenamento simulados aprovadas, incluindo limites, persistência, compatibilidade, independência do RNG, movimento reduzido, expiração, crítico, pausa, reset, Mordrak e vitória. Validação visual integrada, FPS e controles físicos ainda dependem de testes em navegador.
+
 ## V1.0.1 | A Lâmina da Ordem
 
 Polimento visual e sonoro do combate, sem alterar atributos de dano, alcance, recarga, IA ou progressão: arco de espada progressivo com núcleo luminoso, rastro violeta e versão dourada para críticos; geometria do golpe registrada no instante do ataque; faíscas direcionais de impacto com limite de 32; indicação de críticos e múltiplos inimigos atingidos no mesmo golpe; postura do templário parado orientada para o alvo; efeito sonoro original exclusivo de crítico (20 efeitos no total). Movimento reduzido também elimina os flashes de brilho dos monstros e reduz a expansão das faíscas. Todos os efeitos são temporários e reiniciados com a partida.
